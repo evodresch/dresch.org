@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Evandro Dresch</title>
 <meta name="description" content="Evandro Dresch: energy risk analyst and fingerstyle guitarist in Freiburg.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evandro Dresch">
+<meta property="og:description" content="Energy risk analyst and fingerstyle guitarist in Freiburg.">
+<meta property="og:url" content="https://dresch.org/">
+<meta property="og:image" content="https://dresch.org/images/door-1400.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="933">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #E9ECE4;
@@ -43,7 +53,33 @@
   main {
     max-width: 38rem;
     margin: 0 auto;
-    padding: clamp(3rem, 14vh, 9rem) 1.5rem 4rem;
+    padding: clamp(2rem, 8vh, 5rem) 1.5rem 4rem;
+  }
+
+  /* Header photo: fills the column, edge to edge on phones */
+  .photo { margin: 0 0 2.5rem; }
+  .photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  .photo figcaption {
+    margin-top: .5rem;
+    font-size: .8rem;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+  @media (max-width: 40rem) {
+    main { padding-top: 0; }
+    .photo { margin-inline: -1.5rem; }
+    .photo img { border-radius: 0; }
+    .photo figcaption { padding-inline: 1.5rem; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .photo img { filter: brightness(.88); } /* keep the white wall from glaring at night */
   }
   h1 {
     font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
@@ -97,6 +133,15 @@
 </head>
 <body>
 <main>
+  <figure class="photo">
+    <picture>
+      <source type="image/avif" srcset="images/door-800.avif 800w, images/door-1400.avif 1400w" sizes="(min-width: 40rem) 35rem, 100vw">
+      <source type="image/webp" srcset="images/door-800.webp 800w, images/door-1400.webp 1400w" sizes="(min-width: 40rem) 35rem, 100vw">
+      <img src="images/door-1400.jpg" width="1400" height="933" fetchpriority="high" alt="A blue wooden door in a white colonial wall, under a wave of huge monstera leaves">
+    </picture>
+    <figcaption>Tiradentes, 2025</figcaption>
+  </figure>
+
   <h1>Evandro Dresch</h1>
   <p class="intro">I build risk models for energy markets and play instrumental fingerstyle guitar. I live in Freiburg, Germany.</p>
 
@@ -110,7 +155,6 @@
         <a href="https://evandrodresch.com">Guitar music</a>
         <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q50 12 100 12"/></svg>
       </li>
-      <!-- Replace each PASTE-… part with your real profile link before publishing. -->
       <li class="string bronze" style="--gauge:1.6px">
         <a href="https://open.spotify.com/artist/1KqGMGqCPeb7OuQiZlI750" rel="me">Spotify</a>
         <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q50 12 100 12"/></svg>
